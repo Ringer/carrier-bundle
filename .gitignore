@@ -1,0 +1,8 @@
+# Private keys never live here. Sign from ../Credentials.
+*.pem
+!keys/*.pub.pem
+*.key
+*.p8
+*.jks
+*.sig.der
+.DS_Store

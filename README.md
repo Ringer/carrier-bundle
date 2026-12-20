@@ -1,0 +1,46 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/Ringer_Primary-White.svg">
+    <img src="assets/Ringer_Primary-Color.svg" alt="Ringer" width="200">
+  </picture>
+</p>
+
+# Ringer carrier bundle
+
+The network settings Ringer phones run on, published in the open.
+
+The Ringer carrier app for Android (`tel.ringer.carrier`) sets up every phone with a Ringer SIM: its carrier settings (VoLTE, roaming, Wi-Fi calling, MMS) and its APNs. Those settings live here, as one signed file. Phones check for a newer version about once a day and apply it on their own, so a settings change reaches the fleet without a new app release.
+
+Everything a phone is told to do is in this repo, with its history. Nothing here is secret; what makes a bundle trustworthy is Ringer's signature, not where it is hosted.
+
+## How it works
+
+| Path | What it is |
+|---|---|
+| `android/carrier-bundle.json` | The **live** bundle. Every Ringer phone follows this one. |
+| `android/carrier-bundle.json.sig` | Ringer's signature over the exact bytes of the live bundle. |
+| `android/test/` | The **test** channel. Lab phones switched to it try a bundle before it goes live. |
+| `keys/*.pub.pem` | The public keys the app accepts. The private key is held offline by Ringer and never enters this repo. |
+| `scripts/sign.sh`, `scripts/verify.sh` | Sign a bundle (needs the private key) and check one (anyone can). |
+
+A phone applies a bundle only when all of these hold:
+
+- **The signature verifies** against a key the app was built with. An unsigned or altered file is ignored, whoever serves it.
+- **Its `version` is higher** than the one the phone runs. Phones never move backwards. To undo a change, publish a newer version with the old values.
+- **The app is new enough** (`minAppVersionCode`). A bundle that needs a newer app waits for that app.
+- **The phone isn't on a call.** The apply waits until the call ends.
+- **The phone keeps service.** If a phone had service before an update and loses it for good afterwards, it puts the previous bundle back on its own and reports why.
+
+## Publishing a change
+
+1. **Edit** `android/test/carrier-bundle.json` first, and raise its `version`. Give every new or changed setting a one-line `why`.
+2. **Sign it:** `scripts/sign.sh android/test/carrier-bundle.json`
+3. **Open a pull request.** Link the evidence for the change from Ringer's internal rationale document (the detail stays private; the `why` here is the public summary).
+4. **Merge, and try it** on lab phones switched to the test channel.
+5. **Go live:** copy it to `android/carrier-bundle.json` with a version higher than the live one, sign, pull request, merge.
+
+The `.sig` must be committed in the same commit as the JSON it signs. Change one byte after signing and every phone rejects the file, which is exactly the point.
+
+## Status
+
+The repo is being set up. The first bundle (version 1, today's settings, moved out of the app's code) and the app support for downloading it are on their way.
