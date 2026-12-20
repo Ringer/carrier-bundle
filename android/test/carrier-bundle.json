@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "version": 1,
+  "minAppVersionCode": 1,
+  "published": "2026-12-19",
+  "notes": "Version 1: today's settings, moved out of the app's code unchanged.",
+  "carrierConfig": [
+    {
+      "key": "force_home_network_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Ringer phones always run on partner networks; treat every one as home so mobile data isn't blocked as roaming.",
+      "aosp": "both"
+    },
+    {
+      "key": "cellular_usage_setting_int",
+      "type": "int",
+      "value": 2,
+      "why": "Data-centric: keep LTE and data even when voice over LTE can't come up, instead of dropping to emergency-only.",
+      "aosp": "both"
+    },
+    {
+      "key": "carrier_volte_available_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Ringer voice is VoLTE.",
+      "aosp": "both"
+    },
+    {
+      "key": "carrier_volte_provisioning_required_bool",
+      "type": "bool",
+      "value": false,
+      "why": "No entitlement server is involved, so VoLTE needs no provisioning step.",
+      "aosp": "both"
+    },
+    {
+      "key": "carrier_volte_provisioned_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Treat VoLTE as provisioned so phones don't wait for an entitlement answer that never comes.",
+      "aosp": "both"
+    },
+    {
+      "key": "enhanced_4g_lte_on_by_default_bool",
+      "type": "bool",
+      "value": true,
+      "why": "VoLTE calling is on out of the box.",
+      "aosp": "both"
+    },
+    {
+      "key": "hide_enhanced_4g_lte_bool",
+      "type": "bool",
+      "value": false,
+      "why": "Keep the VoLTE setting visible to the user.",
+      "aosp": "both"
+    },
+    {
+      "key": "editable_enhanced_4g_lte_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Let the user change the VoLTE setting.",
+      "aosp": "both"
+    },
+    {
+      "key": "imsvoice.carrier_volte_roaming_available_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Ringer phones always look like they're roaming, so VoLTE must stay available while roaming.",
+      "aosp": "both"
+    },
+    {
+      "key": "imsvoice.voice_on_default_bearer_supported_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Allow call audio on the default bearer so incoming calls connect without waiting for a dedicated one.",
+      "aosp": "both"
+    },
+    {
+      "key": "imsvoice.voice_qos_precondition_supported_bool",
+      "type": "bool",
+      "value": false,
+      "why": "Don't negotiate QoS preconditions on calls; they only add a wait that can fail incoming calls.",
+      "aosp": "both"
+    },
+    {
+      "key": "carrier_wfc_ims_available_bool",
+      "type": "bool",
+      "value": false,
+      "why": "Wi-Fi calling stays off until Ringer's ePDG is live. The AOSP submission ships it on.",
+      "aosp": "both",
+      "upstreamValue": true
+    },
+    {
+      "key": "carrier_default_wfc_ims_enabled_bool",
+      "type": "bool",
+      "value": false,
+      "why": "When Wi-Fi calling is offered, the user opts in.",
+      "aosp": "both"
+    },
+    {
+      "key": "iwlan.epdg_static_address_string",
+      "type": "string",
+      "value": "epdg.ringer.tel",
+      "why": "The ePDG address Wi-Fi calling will use.",
+      "aosp": "both"
+    },
+    {
+      "key": "iwlan.epdg_address_priority_int_array",
+      "type": "int[]",
+      "value": [
+        0
+      ],
+      "why": "AOSP submission only: try the static ePDG address first. The app adds it when Wi-Fi calling is switched on.",
+      "aosp": "upstream"
+    },
+    {
+      "key": "carrier_use_ims_first_for_emergency_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Place emergency calls over IMS first.",
+      "aosp": "both"
+    },
+    {
+      "key": "imsemergency.emergency_qos_precondition_supported_bool",
+      "type": "bool",
+      "value": false,
+      "why": "Emergency calls never wait on a QoS precondition.",
+      "aosp": "both"
+    },
+    {
+      "key": "moto_enhanced_4g_lte_roaming_on_by_default_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Motorola: VoLTE while roaming is on by default.",
+      "aosp": "app"
+    },
+    {
+      "key": "moto_editable_enhanced_4g_lte_roaming_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Motorola: the user can change VoLTE while roaming.",
+      "aosp": "app"
+    },
+    {
+      "key": "moto_hide_enhanced_4g_lte_roaming_bool",
+      "type": "bool",
+      "value": false,
+      "why": "Motorola: keep the VoLTE-while-roaming setting visible.",
+      "aosp": "app"
+    },
+    {
+      "key": "moto_separate_carrier_volte_domestic_roaming_bool",
+      "type": "bool",
+      "value": false,
+      "why": "Motorola: one VoLTE roaming setting, not separate domestic and international ones.",
+      "aosp": "app"
+    },
+    {
+      "key": "moto_voice_domain_pref_ignore_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Motorola: Ringer voice is IMS-only, so don't steer calls toward a circuit-switched domain.",
+      "aosp": "app"
+    },
+    {
+      "key": "moto_modem_ims_register_recovery_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Motorola: let the modem retry IMS registration after a transient failure.",
+      "aosp": "app"
+    },
+    {
+      "key": "carrier_name_string",
+      "type": "string",
+      "value": "Ringer Mobile",
+      "why": "The carrier name shown on the phone.",
+      "aosp": "both"
+    },
+    {
+      "key": "carrier_name_override_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Show Ringer's name instead of the partner network's.",
+      "aosp": "both"
+    },
+    {
+      "key": "allow_adding_apns_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Let the user add APNs.",
+      "aosp": "both"
+    },
+    {
+      "key": "apn_expand_bool",
+      "type": "bool",
+      "value": true,
+      "why": "Show the full APN list in settings.",
+      "aosp": "both"
+    },
+    {
+      "key": "maxMessageSize",
+      "type": "int",
+      "value": 1048576,
+      "why": "Largest MMS the phone will send: 1 MB.",
+      "aosp": "both"
+    }
+  ],
+  "apns": [
+    {
+      "name": "Ringer",
+      "apn": "internet",
+      "types": "default,ia,supl,hipri,mms,dun",
+      "mmsc": "http://mmsc.ringer.tel",
+      "mmsProxy": null,
+      "mmsPort": null,
+      "protocol": "IP",
+      "roamingProtocol": "IP",
+      "userVisible": true,
+      "why": "Mobile data, MMS and the initial attach. IPv4 until Ringer's core supports dual-stack."
+    },
+    {
+      "name": "Ringer IMS",
+      "apn": "ims",
+      "types": "ims",
+      "mmsc": null,
+      "mmsProxy": null,
+      "mmsPort": null,
+      "protocol": "IP",
+      "roamingProtocol": "IP",
+      "userVisible": false,
+      "why": "VoLTE calling and texting over IMS."
+    },
+    {
+      "name": "Ringer SOS",
+      "apn": "sos",
+      "types": "emergency",
+      "mmsc": null,
+      "mmsProxy": null,
+      "mmsPort": null,
+      "protocol": "IP",
+      "roamingProtocol": "IP",
+      "userVisible": false,
+      "why": "Emergency calls."
+    }
+  ],
+  "preferredApn": "internet"
+}

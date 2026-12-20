@@ -43,4 +43,4 @@ The `.sig` must be committed in the same commit as the JSON it signs. Change one
 
 ## Status
 
-The repo is being set up. The first bundle (version 1, today's settings, moved out of the app's code) and the app support for downloading it are on their way.
+Version 1 is published: today's settings, moved out of the app's code unchanged. The app's built-in copy is a byte-for-byte copy of `android/carrier-bundle.json`. Download support (phones checking this repo daily) arrives in the next app release.
