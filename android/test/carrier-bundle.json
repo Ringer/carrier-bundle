@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": 4,
+  "version": 5,
   "minAppVersionCode": 1,
   "published": "2026-12-20",
-  "notes": "Test channel: deliberately broken (dual-stack attach on an IPv4-only core) to prove the on-phone safety net rolls it back. Superseded by v5.",
+  "notes": "Test channel: back to the same settings as live v1 after the safety-net rollback test (v3/v4 were deliberately broken).",
   "channel": "test",
   "carrierConfig": [
     {
@@ -214,10 +214,10 @@
       "mmsc": "http://mmsc.ringer.tel",
       "mmsProxy": null,
       "mmsPort": null,
-      "protocol": "IPV4V6",
-      "roamingProtocol": "IPV4V6",
+      "protocol": "IP",
+      "roamingProtocol": "IP",
       "userVisible": true,
-      "why": "Deliberately dual-stack for the safety-net test; the core rejects it at attach. Never published live."
+      "why": "Mobile data, MMS and the initial attach. IPv4 until Ringer's core supports dual-stack."
     },
     {
       "name": "Ringer IMS",
