@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": 2,
+  "version": 3,
   "minAppVersionCode": 1,
   "published": "2026-12-20",
-  "notes": "Test channel: over-the-air check. Same settings as live v1.",
+  "notes": "Test channel: deliberately broken (internet APN renamed) to prove the on-phone safety net rolls it back. Superseded by v4.",
   "channel": "test",
   "carrierConfig": [
     {
@@ -209,7 +209,7 @@
   "apns": [
     {
       "name": "Ringer",
-      "apn": "internet",
+      "apn": "notinternet",
       "types": "default,ia,supl,hipri,mms,dun",
       "mmsc": "http://mmsc.ringer.tel",
       "mmsProxy": null,
@@ -217,7 +217,7 @@
       "protocol": "IP",
       "roamingProtocol": "IP",
       "userVisible": true,
-      "why": "Mobile data, MMS and the initial attach. IPv4 until Ringer's core supports dual-stack."
+      "why": "Deliberately wrong APN for the safety-net test. Never published live."
     },
     {
       "name": "Ringer IMS",
@@ -244,5 +244,5 @@
       "why": "Emergency calls."
     }
   ],
-  "preferredApn": "internet"
+  "preferredApn": "notinternet"
 }
