@@ -19,7 +19,7 @@ Everything a phone is told to do is in this repo, with its history. Nothing here
 |---|---|
 | `android/carrier-bundle.json` | The **live** bundle. Every Ringer phone follows this one. |
 | `android/carrier-bundle.json.sig` | Ringer's signature over the exact bytes of the live bundle. |
-| `android/test/` | The **test** channel. Lab phones switched to it try a bundle before it goes live. |
+| `android/test/` | The **test** channel. Lab phones switched to it try a bundle before it goes live. Test bundles carry `"channel": "test"` inside the signed file, so one can never be served as a live bundle. |
 | `keys/*.pub.pem` | The public keys the app accepts. The private key is held offline by Ringer and never enters this repo. |
 | `scripts/sign.sh`, `scripts/verify.sh` | Sign a bundle (needs the private key) and check one (anyone can). |
 
@@ -40,6 +40,10 @@ A phone applies a bundle only when all of these hold:
 5. **Go live:** copy it to `android/carrier-bundle.json` with a version higher than the live one, sign, pull request, merge.
 
 The `.sig` must be committed in the same commit as the JSON it signs. Change one byte after signing and every phone rejects the file, which is exactly the point.
+
+## Hosting
+
+Phones look at `https://config.ringer.tel/android/` first (GitHub Pages from this repo, custom domain `config.ringer.tel`), then this repo's raw files on GitHub, then the copy built into the app. The newest valid, Ringer-signed version wins; a source that fails is simply skipped.
 
 ## Status
 

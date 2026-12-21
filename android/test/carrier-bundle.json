@@ -1,9 +1,10 @@
 {
   "schema": 1,
-  "version": 1,
+  "version": 2,
   "minAppVersionCode": 1,
-  "published": "2026-12-19",
-  "notes": "Version 1: today's settings, moved out of the app's code unchanged.",
+  "published": "2026-12-20",
+  "notes": "Test channel: over-the-air check. Same settings as live v1.",
+  "channel": "test",
   "carrierConfig": [
     {
       "key": "force_home_network_bool",
