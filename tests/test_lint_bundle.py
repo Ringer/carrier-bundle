@@ -8,12 +8,12 @@ _spec = importlib.util.spec_from_file_location("lint_bundle", os.path.join(ROOT,
 lint_bundle = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lint_bundle)
 
-LIVE = "android/carrier-bundle.json"
-TEST = "android/test/carrier-bundle.json"
+LIVE = os.path.join(ROOT, "android", "carrier-bundle.json")
+TEST = os.path.join(ROOT, "android", "test", "carrier-bundle.json")
 
 
-def read(rel):
-    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+def read(path):
+    with open(path, encoding="utf-8") as f:
         return f.read()
 
 
@@ -48,6 +48,21 @@ class LintTest(unittest.TestCase):
         self.assertTrue(lint_bundle.lint(LIVE, '{"version": 2, "channel": "test"}'))
         self.assertEqual(lint_bundle.lint(LIVE, '{"version": 2, "channel": "live"}'), [])
         self.assertEqual(lint_bundle.lint(LIVE, '{"version": 2}'), [])
+
+    def test_bare_filename_inside_test_folder_is_test(self):
+        here = os.getcwd()
+        os.chdir(os.path.join(ROOT, "android", "test"))
+        try:
+            self.assertTrue(lint_bundle.lint("carrier-bundle.json", '{"version": 2}'))
+            self.assertEqual(lint_bundle.lint("carrier-bundle.json", '{"version": 2, "channel": "test"}'), [])
+        finally:
+            os.chdir(here)
+
+    def test_relative_dots_resolved(self):
+        self.assertTrue(lint_bundle.lint("android/x/../test/carrier-bundle.json", '{"version": 2}'))
+
+    def test_outside_channel_folders_rejected(self):
+        self.assertTrue(lint_bundle.lint("/elsewhere/carrier-bundle.json", '{"version": 2}'))
 
     def test_unknown_channel_rejected(self):
         self.assertTrue(lint_bundle.lint(LIVE, '{"version": 2, "channel": "beta"}'))

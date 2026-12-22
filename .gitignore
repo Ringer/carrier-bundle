@@ -6,3 +6,4 @@
 *.jks
 *.sig.der
 .DS_Store
+__pycache__/
