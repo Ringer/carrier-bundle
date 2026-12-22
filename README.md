@@ -37,7 +37,8 @@ A phone applies a bundle only when all of these hold:
 2. **Sign it:** `scripts/sign.sh android/test/carrier-bundle.json`
 3. **Open a pull request.** Link the evidence for the change from Ringer's internal rationale document (the detail stays private; the `why` here is the public summary).
 4. **Merge, and try it** on lab phones switched to the test channel.
-5. **Go live:** copy it to `android/carrier-bundle.json` with a version higher than the live one, sign, pull request, merge.
+5. **Go live:** copy it to `android/carrier-bundle.json` with a version higher than the live one, remove its `"channel": "test"` line, sign, pull request, merge.
+6. **If any setting marked `aosp: both` or `upstream` changed**, regenerate the AOSP submission file (below) and send it to whoever files Ringer's AOSP change.
 
 The `.sig` must be committed in the same commit as the JSON it signs. Change one byte after signing and every phone rejects the file, which is exactly the point.
 
@@ -45,6 +46,19 @@ The `.sig` must be committed in the same commit as the JSON it signs. Change one
 
 Phones look at `https://config.ringer.tel/android/` first (GitHub Pages from this repo, custom domain `config.ringer.tel`), then this repo's raw files on GitHub, then the copy built into the app. The newest valid, Ringer-signed version wins; a source that fails is simply skipped.
 
+## AOSP submission file
+
+Ringer also files its carrier settings with Android itself (AOSP CarrierConfig), so phones that ship them work without this app. That file is generated from the live bundle, never edited by hand:
+
+```
+python3 -I scripts/aosp_xml.py android/carrier-bundle.json -o carrier_config_carrierid_2717_Ringer-Mobility.xml
+python3 -I scripts/aosp_xml.py android/carrier-bundle.json --compare <filed copy>   # exit 1 on any difference
+```
+
+Each setting's `aosp` field decides whether it is included: `both` (the app pushes it and AOSP carries it), `upstream` (only AOSP carries it) or `app` (app only, such as handset vendor keys, never included). Where a setting has `upstreamValue`, the AOSP file uses that value. Wi-Fi calling is the current example: AOSP says it's available, and the app holds it off until Ringer's Wi-Fi calling gateway is live.
+
+Tests: `python3 -I -m unittest discover -s tests -v`
+
 ## Status
 
-Version 1 is published: today's settings, moved out of the app's code unchanged. The app's built-in copy is a byte-for-byte copy of `android/carrier-bundle.json`. Download support (phones checking this repo daily) arrives in the next app release.
+Version 1 is published: today's settings, moved out of the app's code unchanged. The app's built-in copy is a byte-for-byte copy of `android/carrier-bundle.json`. Since app version 0.4.0, phones check for a newer version every day and when a Ringer SIM loads.
