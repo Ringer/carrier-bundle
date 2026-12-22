@@ -3,7 +3,7 @@
 #
 #   scripts/verify.sh android/carrier-bundle.json
 #
-# Passes if any key in keys/ verifies <bundle>.sig over the bundle's exact bytes. Anyone can
+# Runs scripts/lint_bundle.py first (strict JSON, channel matches folder). Passes if any key in keys/ verifies <bundle>.sig over the bundle's exact bytes. Anyone can
 # run this: it needs only the public keys committed here. macOS bash 3.2-safe.
 set -euo pipefail
 
@@ -13,6 +13,8 @@ SIG="$BUNDLE.sig"
 
 [ -f "$BUNDLE" ] || { echo "bundle not found: $BUNDLE" >&2; exit 1; }
 [ -f "$SIG" ] || { echo "signature not found: $SIG" >&2; exit 1; }
+
+python3 -I "$ROOT/scripts/lint_bundle.py" "$BUNDLE" || { echo "NOT verified: $BUNDLE fails the lint" >&2; exit 1; }
 
 TMP="$(mktemp)"
 trap 'rm -f "$TMP"' EXIT

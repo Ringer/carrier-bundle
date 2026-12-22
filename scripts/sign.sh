@@ -19,10 +19,9 @@ BUNDLE="${1:?usage: scripts/sign.sh <path/to/carrier-bundle.json>}"
 [ -f "$KEY" ] || { echo "signing key not found: $KEY" >&2; exit 1; }
 [ -f "$BUNDLE" ] || { echo "bundle not found: $BUNDLE" >&2; exit 1; }
 
-# Refuse to sign something that is not valid JSON: a phone would reject it anyway, and a
-# signature on a broken file is a publishing mistake waiting to happen.
-python3 -I -c 'import json,sys; json.load(open(sys.argv[1]))' "$BUNDLE" \
-    || { echo "not valid JSON: $BUNDLE" >&2; exit 1; }
+# Refuse to sign anything that is not strict JSON (no duplicate keys, no NaN) or whose channel
+# doesn't match its folder: a signature on a broken file is a publishing mistake waiting to happen.
+python3 -I "$ROOT/scripts/lint_bundle.py" "$BUNDLE" || { echo "not signed: $BUNDLE" >&2; exit 1; }
 
 TMP="$(mktemp)"
 trap 'rm -f "$TMP"' EXIT
